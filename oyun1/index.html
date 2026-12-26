@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzaydan Kaçış</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #050814; color: #e8f0ff; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #hud { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; pointer-events: none; }
+  #ekran { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; background: rgba(5, 8, 20, .65); }
+  #ekran[hidden] { display: none; }
+  h1 { font-size: clamp(32px, 8vw, 60px); margin: 0 0 12px; color: #6ee7ff; text-shadow: 0 0 24px #2bb8ff; }
+  button { font: inherit; font-size: 20px; font-weight: 700; padding: 12px 36px; border: 0; border-radius: 999px; background: #6ee7ff; color: #04101c; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="oyun" aria-label="Uzaydan Kaçış oyun alanı"></canvas>
+<div id="hud"><span id="skor">Skor: 0</span><span id="rekor"></span></div>
+<div id="ekran">
+  <h1 id="baslik">Uzaydan Kaçış</h1>
+  <p id="mesaj">Fare, parmak veya ← → tuşlarıyla meteorlardan kaç.</p>
+  <button id="buton">Başla</button>
+</div>
+
+<script>
+// ===== AYARLAR: oyunun hissini buradan değiştir =====
+const AYAR = {
+  gemiYaricap: 16,      // çarpışma yarıçapı (px)
+  tusHizi: 520,         // ok tuşlarıyla hız (px/sn)
+  meteorHizi: 160,      // başlangıç düşme hızı (px/sn)
+  uretimAraligi: 0.75,  // başlangıçta meteorlar arası süre (sn)
+  zorlukSuresi: 30      // her 30 sn'de zorluk +1 artar
+};
+
+const canvas = document.getElementById('oyun');
+const ctx = canvas.getContext('2d');
+const el = id => document.getElementById(id);
+const rastgele = (min, max) => min + Math.random() * (max - min);
+
+let W, H;
+let durum = 'menu';     // 'menu' | 'oyun' | 'patlama' | 'bitti'
+let gemi = { x: 0, y: 0, hedefX: 0 };
+let meteorlar = [], parcaciklar = [], yildizlar = [];
+let sure = 0, uretimSayaci = 0, patlamaSayaci = 0, oncekiZaman = 0;
+const tuslar = {};
+
+// localStorage bazı tarayıcı modlarında hata verir; oyun yine çalışsın
+let rekor = 0;
+try { rekor = Number(localStorage.getItem('uzayRekor')) || 0; } catch (e) {}
+el('rekor').textContent = 'En Yüksek: ' + rekor;
+
+// ===== EKRAN BOYUTU =====
+function boyutlandir() {
+  const dpr = window.devicePixelRatio || 1;  // retina ekranda keskin çizim
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  gemi.y = H - 60;
+  gemi.x = Math.min(gemi.x, W); gemi.hedefX = Math.min(gemi.hedefX, W);
+  // Yıldızlar: büyük olan hızlı kayar (derinlik hissi)
+  yildizlar = Array.from({ length: 120 }, () => ({ x: rastgele(0, W), y: rastgele(0, H), r: rastgele(0.5, 2) }));
+}
+
+// ===== KONTROLLER =====
+addEventListener('resize', boyutlandir);
+canvas.addEventListener('pointermove', e => gemi.hedefX = e.clientX);
+canvas.addEventListener('pointerdown', e => gemi.hedefX = e.clientX);
+addEventListener('keydown', e => tuslar[e.key] = true);   // Lazer için: e.key === ' ' kontrol et
+addEventListener('keyup', e => tuslar[e.key] = false);
+addEventListener('blur', () => { for (const k in tuslar) tuslar[k] = false; });
+el('buton').addEventListener('click', baslat);
+
+// ===== OYUN DURUMLARI =====
+function baslat() {
+  meteorlar = []; parcaciklar = [];
+  sure = 0; uretimSayaci = 0;
+  gemi.x = gemi.hedefX = W / 2;
+  el('skor').textContent = 'Skor: 0';
+  el('ekran').hidden = true;
+  durum = 'oyun';
+}
+
+function carpisti() {
+  // Can sistemi için: burada can-- yap, meteoru sil, can 0 olunca aşağıya devam et
+  durum = 'patlama';
+  patlamaSayaci = 1;   // oyun bitti ekranından önce patlamayı 1 sn göster
+  for (let i = 0; i < 70; i++) {
+    const aci = rastgele(0, Math.PI * 2), hiz = rastgele(40, 340);
+    parcaciklar.push({ x: gemi.x, y: gemi.y, vx: Math.cos(aci) * hiz, vy: Math.sin(aci) * hiz,
+      omur: rastgele(0.4, 1), renk: ['#ffd166', '#ff7b39', '#6ee7ff'][i % 3] });
+  }
+  const skor = Math.floor(sure);
+  if (skor > rekor) {
+    rekor = skor;
+    try { localStorage.setItem('uzayRekor', rekor); } catch (e) {}
+    el('rekor').textContent = 'En Yüksek: ' + rekor;
+  }
+}
+
+function bitisEkrani() {
+  durum = 'bitti';
+  el('baslik').textContent = 'Oyun Bitti';
+  el('mesaj').textContent = `Skor: ${Math.floor(sure)} · En Yüksek: ${rekor}`;
+  el('buton').textContent = 'Tekrar Oyna';
+  el('ekran').hidden = false;
+  el('buton').focus();   // Enter ile hemen tekrar başlanır
+}
+
+// İki daire kesişiyor mu?
+const degiyor = (a, ar, b, br) => Math.hypot(a.x - b.x, a.y - b.y) < ar + br;
+console.assert(degiyor({x:0,y:0}, 5, {x:8,y:0}, 5) && !degiyor({x:0,y:0}, 5, {x:11,y:0}, 5), 'çarpışma testi');
+
+function meteorUret() {
+  const r = rastgele(12, 38);
+  // Köşe noktaları bir kez üretilir, böylece her meteorun şekli farklı olur
+  const sekil = Array.from({ length: 9 }, () => rastgele(0.8, 1.15));
+  meteorlar.push({ x: rastgele(0, W), y: -r * 2, r, sekil, hiz: rastgele(0.8, 1.6), aci: 0, donus: rastgele(-2, 2) });
+}
+
+// ===== GÜNCELLEME (dt: geçen süre, sn) =====
+function guncelle(dt) {
+  for (const y of yildizlar) {
+    y.y += y.r * 40 * dt;
+    if (y.y > H) { y.y = 0; y.x = rastgele(0, W); }
+  }
+  for (const p of parcaciklar) { p.x += p.vx * dt; p.y += p.vy * dt; p.omur -= dt; }
+  parcaciklar = parcaciklar.filter(p => p.omur > 0);
+
+  if (durum === 'patlama' && (patlamaSayaci -= dt) <= 0) bitisEkrani();
+  if (durum !== 'oyun') return;
+
+  sure += dt;
+  el('skor').textContent = 'Skor: ' + Math.floor(sure);
+  const zorluk = 1 + sure / AYAR.zorlukSuresi;
+
+  if (tuslar.ArrowLeft) gemi.hedefX -= AYAR.tusHizi * dt;
+  if (tuslar.ArrowRight) gemi.hedefX += AYAR.tusHizi * dt;
+  gemi.hedefX = Math.max(AYAR.gemiYaricap, Math.min(W - AYAR.gemiYaricap, gemi.hedefX));
+  gemi.x += (gemi.hedefX - gemi.x) * Math.min(1, dt * 14);   // yumuşak takip
+
+  uretimSayaci -= dt;
+  if (uretimSayaci <= 0) {
+    meteorUret();
+    // Dar ekranda daha seyrek, zamanla daha sık
+    uretimSayaci = Math.max(0.15, AYAR.uretimAraligi / zorluk) * Math.max(1, Math.min(2, 800 / W));
+  }
+
+  for (const m of meteorlar) {
+    m.y += AYAR.meteorHizi * m.hiz * Math.sqrt(zorluk) * dt;
+    m.aci += m.donus * dt;
+    if (durum === 'oyun' && degiyor(gemi, AYAR.gemiYaricap, m, m.r * 0.85)) carpisti();
+  }
+  meteorlar = meteorlar.filter(m => m.y < H + m.r * 2);
+}
+
+// ===== ÇİZİM =====
+function ciz() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#cfe4ff';
+  for (const y of yildizlar) { ctx.globalAlpha = y.r / 2; ctx.fillRect(y.x, y.y, y.r, y.r); }
+  ctx.globalAlpha = 1;
+
+  for (const m of meteorlar) {
+    ctx.save();
+    ctx.translate(m.x, m.y); ctx.rotate(m.aci);
+    ctx.beginPath();
+    m.sekil.forEach((k, i) => {
+      const a = i / m.sekil.length * Math.PI * 2;
+      ctx.lineTo(Math.cos(a) * m.r * k, Math.sin(a) * m.r * k);
+    });
+    ctx.closePath();
+    ctx.fillStyle = '#6b5b55'; ctx.fill();
+    ctx.strokeStyle = '#c59a7a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#4a3f3c';   // krater
+    ctx.beginPath(); ctx.arc(m.r * 0.25, -m.r * 0.2, m.r * 0.22, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  if (durum === 'oyun') {
+    ctx.save();
+    ctx.translate(gemi.x, gemi.y);
+    // Motor alevi (her karede boyu titrer)
+    ctx.fillStyle = '#ff9a3c';
+    ctx.beginPath(); ctx.moveTo(-6, 12); ctx.lineTo(0, rastgele(24, 34)); ctx.lineTo(6, 12); ctx.fill();
+    // Gövde
+    ctx.shadowColor = '#2bb8ff'; ctx.shadowBlur = 16;
+    ctx.fillStyle = '#6ee7ff';
+    ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(20, 16); ctx.lineTo(0, 8); ctx.lineTo(-20, 16); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  for (const p of parcaciklar) {
+    ctx.globalAlpha = Math.min(1, p.omur * 2);
+    ctx.fillStyle = p.renk;
+    ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ===== ANA DÖNGÜ =====
+function dongu(zaman) {
+  // dt sınırı: sekme arka plandan dönünce meteorlar ışınlanmasın
+  const dt = Math.min((zaman - oncekiZaman) / 1000, 0.05);
+  oncekiZaman = zaman;
+  guncelle(dt);
+  ciz();
+  requestAnimationFrame(dongu);
+}
+
+boyutlandir();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
