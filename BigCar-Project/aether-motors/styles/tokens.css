@@ -1,0 +1,186 @@
+/* ==========================================================================
+   AETHER GT-1 — Design System Tokens
+   Apple-HIG-inspired dark-luxury visual language
+   ========================================================================== */
+
+:root {
+  /* Color Scheme Hint (native scrollbars, inputs, date pickers) */
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Core Surfaces (Obsidian / Charcoal Depth Layers)
+     ------------------------------------------------------------------------ */
+  --bg-primary: #050507;                  /* Deep obsidian canvas */
+  --bg-elevated: #0d0d11;                 /* Alternating editorial band & modal sheet */
+  --bg-surface: #15151b;                  /* Cards, configurator panel, spec cells */
+  --bg-surface-hover: #1d1d26;            /* Subtle raised hover state */
+  --bg-glass: rgba(14, 14, 18, 0.72);     /* Sticky header & translucent panels */
+  --bg-glass-strong: rgba(10, 10, 14, 0.88); /* Modal overlay & mobile drawer */
+  --bg-glass-chip: rgba(24, 24, 32, 0.64);   /* Interior showcase floating chips */
+  --bg-scrim: rgba(2, 2, 4, 0.72);        /* Backdrop scrim behind dialogs */
+
+  /* ------------------------------------------------------------------------
+     2. Typography Ink Colors (WCAG AA+ Verified on All Dark Surfaces)
+     ------------------------------------------------------------------------ */
+  --text-primary: #f5f5f7;                /* Alabaster — 18.70:1 on #050507 */
+  --text-secondary: #b8b8c2;              /* Titanium  — 10.35:1 on #050507 */
+  --text-muted: #9696a4;                  /* Slate     —  6.98:1 on #050507, 6.23:1 on #15151b */
+
+  /* ------------------------------------------------------------------------
+     3. Brand Accent & Interactive States
+     NOTE: Use --accent-ink (#050507) on solid --accent backgrounds (7.76:1).
+     ------------------------------------------------------------------------ */
+  --accent: #4da3ff;                      /* Glacial Electric Blue — 7.76:1 on #050507 */
+  --accent-hover: #74b9ff;                /* Brightened hover tint — 9.82:1 on #050507 */
+  --accent-soft: rgba(77, 163, 255, 0.14);/* Subtle selected pill / focus glow tint */
+  --accent-ink: #050507;                  /* Accessible dark ink for solid accent CTAs */
+
+  /* Titanium / Alabaster High-Emphasis Button Pair */
+  --cta-primary-bg: #f5f5f7;
+  --cta-primary-hover: #e2e2e8;
+  --cta-primary-ink: #050507;             /* 18.70:1 contrast */
+
+  /* ------------------------------------------------------------------------
+     4. Borders & Hairlines
+     ------------------------------------------------------------------------ */
+  --border-subtle: rgba(245, 245, 247, 0.10);
+  --border-strong: rgba(245, 245, 247, 0.20);
+  --border-accent: rgba(77, 163, 255, 0.55);
+
+  /* ------------------------------------------------------------------------
+     5. Semantic Status Colors (Verified >= 6.5:1 on #15151b)
+     ------------------------------------------------------------------------ */
+  --success: #34d399;                     /* 9.46:1 on #15151b */
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;                     /* 10.89:1 on #15151b */
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --error: #f87171;                       /* 6.57:1 on #15151b */
+  --error-soft: rgba(248, 113, 113, 0.12);
+
+  /* ------------------------------------------------------------------------
+     6. Studio Exterior Paint Swatch Reference Tokens
+     ------------------------------------------------------------------------ */
+  --swatch-obsidian: #101116;
+  --swatch-titanium: #6e737c;
+  --swatch-glacier: #c8d7e6;
+  --swatch-crimson: #8f1d2c;
+
+  /* ------------------------------------------------------------------------
+     7. Typography Families (Zero External Request, CSP-Safe)
+     ------------------------------------------------------------------------ */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Fluid Type Scale (390px -> 1440px) */
+  --text-hero: clamp(2.75rem, 6.4vw + 0.75rem, 6rem);      /* 44px -> 96px */
+  --text-display: clamp(2.125rem, 4vw + 0.65rem, 3.75rem); /* 34px -> 60px */
+  --text-title: clamp(1.375rem, 1.8vw + 0.75rem, 2rem);    /* 22px -> 32px */
+  --text-lead: clamp(1.0625rem, 0.8vw + 0.82rem, 1.375rem);/* 17px -> 22px */
+  --text-body: clamp(0.9375rem, 0.25vw + 0.88rem, 1.0625rem); /* 15px -> 17px */
+  --text-caption: clamp(0.75rem, 0.15vw + 0.71rem, 0.8125rem);/* 12px -> 13px */
+
+  /* Leading & Optical Tracking */
+  --leading-tight: 1.04;
+  --leading-snug: 1.18;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.025em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.16em;
+
+  /* ------------------------------------------------------------------------
+     8. Spacing Scale (4px / 8px Geometric Rhythm)
+     ------------------------------------------------------------------------ */
+  --space-xs: 0.25rem;                    /* 4px */
+  --space-sm: 0.5rem;                     /* 8px */
+  --space-md: 1rem;                       /* 16px */
+  --space-lg: 1.5rem;                     /* 24px */
+  --space-xl: 2.5rem;                     /* 40px */
+  --space-2xl: 4rem;                      /* 64px */
+  --space-3xl: 6.5rem;                    /* 104px */
+  --section-py: clamp(4.5rem, 8vw, 8rem); /* Fluid vertical section cadence */
+
+  /* Layout Metrics */
+  --container-max: 1280px;
+  --container-narrow: 920px;
+  --container-px: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-height: 4rem;                     /* 64px */
+
+  /* ------------------------------------------------------------------------
+     9. Corner Radii (Concentric Continuous Feel)
+     ------------------------------------------------------------------------ */
+  --radius-sm: 0.5rem;                    /* 8px  — inputs, small chips */
+  --radius-md: 1rem;                      /* 16px — interactive cards */
+  --radius-lg: 1.5rem;                    /* 24px — studio stage, modals */
+  --radius-pill: 9999px;                  /* Full pill CTAs & segmented controls */
+
+  /* ------------------------------------------------------------------------
+     10. Elevation, Shadows & Glass Filters
+     ------------------------------------------------------------------------ */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px var(--border-accent), 0 0 28px rgba(77, 163, 255, 0.18);
+  --blur-glass: blur(18px) saturate(160%);
+  --blur-heavy: blur(28px) saturate(180%);
+
+  /* Focus Ring (Keyboard Accessibility) */
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent);
+
+  /* ------------------------------------------------------------------------
+     11. Motion & Easing Curves
+     ------------------------------------------------------------------------ */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1); /* Silky keynote deceleration */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);    /* Crisp UI settle */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);/* Symmetric crossfade */
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 620ms;
+
+  /* ------------------------------------------------------------------------
+     12. Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 100;
+  --z-drawer: 120;
+  --z-overlay: 200;
+  --z-modal: 220;
+}
+
+/* Higher-contrast user preference refinement */
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #d4d4de;
+    --text-muted: #b4b4c2;
+    --border-subtle: rgba(245, 245, 247, 0.24);
+    --border-strong: rgba(245, 245, 247, 0.42);
+  }
+}
+
+/* Full reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --ease-apple: linear;
+    --ease-out: linear;
+    --ease-in-out: linear;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether GT-1 — Sessizliğin Gücü</title>
+  <meta name="description" content="Aether GT-1. 980 beygir gücü, 740 km WLTP menzil ve 0,19 Cd aerodinamik katsayısıyla yeniden tanımlanan elektrikli lüks.">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23050507'/%3E%3Cpath d='M12 3.5L20 19.5H16.6L12 10L7.4 19.5H4L12 3.5Z' fill='%23f5f5f7'/%3E%3Cpath d='M9 16H15' stroke='%23f5f5f7' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Aether Ana Sayfa">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L21 20.5H17.2L12 9.8L6.8 20.5H3L12 2.5Z" fill="currentColor"/>
+          <path d="M8.6 16.5H15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">AETHER</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="#tasarim" class="nav-link">Tasarım</a>
+        <a href="#performans" class="nav-link">Performans</a>
+        <a href="#ic-mekan" class="nav-link">İç Mekân</a>
+        <a href="#konfigurator" class="nav-link">Konfigüratör</a>
+        <a href="#ozellikler" class="nav-link">Özellikler</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="test-drive">
+          Test Sürüşü
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Menüyü aç"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div
+    class="mobile-drawer"
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobil navigasyon"
+    hidden
+  >
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand-wordmark">AETHER</span>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Menüyü kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobil bağlantılar">
+        <a href="#tasarim" class="mobile-nav-link" data-close-drawer>Tasarım</a>
+        <a href="#performans" class="mobile-nav-link" data-close-drawer>Performans</a>
+        <a href="#ic-mekan" class="mobile-nav-link" data-close-drawer>İç Mekân</a>
+        <a href="#konfigurator" class="mobile-nav-link" data-close-drawer>Konfigüratör</a>
+        <a href="#menzil-simulatoru" class="mobile-nav-link" data-close-drawer>Menzil Simülatörü</a>
+        <a href="#ozellikler" class="mobile-nav-link" data-close-drawer>Özellikler</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-primary btn-block" data-open-modal="test-drive" data-close-drawer>
+          Test Sürüşü Planla
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" data-open-modal="lookup" data-close-drawer>
+          Rezervasyon Sorgula
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="assets/hero-obsidian.png"
+          alt="Obsidyen Siyah Aether GT-1 karanlık stüdyoda profilden görünümü"
+          class="hero-image"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow reveal">AETHER GT-1</p>
+        <h1 class="hero-title reveal" id="hero-title">Sessizliğin Gücü.</h1>
+        <p class="hero-subtitle reveal">Aether GT-1. 980 beygir. 740 km menzil. Tek bir nefes.</p>
+        <div class="hero-cta-group reveal">
+          <a href="#konfigurator" class="btn btn-primary btn-lg">Kendi GT-1'ini Tasarla</a>
+          <button type="button" class="btn btn-glass btn-lg" data-open-modal="test-drive">Test Sürüşü Planla</button>
+        </div>
+      </div>
+
+      <a href="#tasarim" class="scroll-cue" aria-label="Tasarım bölümüne kaydır">
+        <span class="scroll-cue-label">Keşfet</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Design & Aerodynamics -->
+    <section class="section section-design" id="tasarim" aria-labelledby="design-title">
+      <div class="container">
+        <div class="design-grid">
+          <div class="design-copy reveal">
+            <p class="eyebrow">Tasarım &amp; Aerodinamik</p>
+            <h2 class="section-title" id="design-title">Rüzgârla şekillenen saf çizgi.</h2>
+            <p class="section-lead">
+              Her yüzey, hava akışını sessizce yönlendirmek için rüzgâr tünelinde binlerce saat boyunca
+              rafine edildi. Gereksiz hiçbir detay yok; yalnızca denge, oran ve yola yapışan dingin bir güç.
+            </p>
+          </div>
+
+          <div class="aero-stat-card reveal">
+            <div class="aero-figure">
+              <span class="aero-number tabular-nums">0,19</span>
+              <span class="aero-unit">Cd</span>
+            </div>
+            <p class="aero-caption">Sınıfının en düşük hava direnci katsayısı.</p>
+            <svg class="aero-lines" viewBox="0 0 420 96" fill="none" aria-hidden="true">
+              <path d="M8 72C95 70 155 24 252 24C320 24 366 44 412 46" stroke="url(#aeroGrad1)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 80C106 78 168 38 260 38C326 38 370 54 412 56" stroke="url(#aeroGrad2)" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M8 88C118 86 178 52 268 52C332 52 374 64 412 66" stroke="url(#aeroGrad2)" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <defs>
+                <linearGradient id="aeroGrad1" x1="8" y1="48" x2="412" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4da3ff" stop-opacity="0"/>
+                  <stop offset="0.45" stop-color="#74b9ff" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#f5f5f7" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="aeroGrad2" x1="8" y1="60" x2="412" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#74b9ff" stop-opacity="0"/>
+                  <stop offset="0.5" stop-color="#b8b8c2" stop-opacity="0.55"/>
+                  <stop offset="1" stop-color="#b8b8c2" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L8.5 7H15.5L20 17" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6.5 13H17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M3 17H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Monokok Şasi</h3>
+            <p class="feature-text">
+              Alüminyum ve karbon fiber karma gövde mimarisi, burulma direncini %34 artırırken
+              ağırlık merkezini yere yaklaştırır.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="6" width="17" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 10L11 14M12.5 9L16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Çerçevesiz Akustik Cam</h3>
+            <p class="feature-text">
+              Çift lamine akustik katmanlı panoramik camlar, yüksek hızlarda dahi kabini dış dünyanın
+              gürültüsünden yalıtır.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 14C8.5 14 13 8.5 20 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 17.5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="17.5" cy="14" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Aktif Arka Difüzör</h3>
+            <p class="feature-text">
+              Hıza ve viraj açısına göre milisaniyeler içinde konum değiştiren difüzör kanatları,
+              yere basma kuvvetini sürekli optimize eder.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Telemetry -->
+    <section class="section section-performance" id="performans" aria-labelledby="performance-title">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow">Performans &amp; Telemetri</p>
+          <h2 class="section-title" id="performance-title">Rakamların ötesinde tepki.</h2>
+          <p class="section-lead">
+            800V yüksek voltaj mimarisi ve dört tekerlekten bağımsız tork vektörleme sistemi,
+            her sürüşte anlık ve kesintisiz bir ivme sunar.
+          </p>
+        </div>
+
+        <div class="telemetry-grid" id="telemetry-grid">
+          <div class="telemetry-item reveal">
+            <p class="telemetry-value tabular-nums">
+              <span data-count-to="2.3" data-decimals="1">2,3</span><span class="telemetry-unit">sn</span>
+            </p>
+            <p class="telemetry-label">0–100 km/s hızlanma</p>
+            <p class="telemetry-sub">GT-1 Performance</p>
+          </div>
+
+          <div class="telemetry-item reveal">
+            <p class="telemetry-value tabular-nums">
+              <span data-count-to="740" data-decimals="0">740</span><span class="telemetry-unit">km</span>
+            </p>
+            <p class="telemetry-label">WLTP menzil</p>
+            <p class="telemetry-sub">GT-1 Long Range</p>
+          </div>
+
+          <div class="telemetry-item reveal">
+            <p class="telemetry-value tabular-nums">
+              <span data-count-to="980" data-decimals="0">980</span><span class="telemetry-unit">bg</span>
+            </p>
+            <p class="telemetry-label">Maksimum güç</p>
+            <p class="telemetry-sub">Çift motorlu performans AWD</p>
+          </div>
+
+          <div class="telemetry-item reveal">
+            <p class="telemetry-value tabular-nums">
+              <span data-count-to="12" data-decimals="0">12</span><span class="telemetry-unit">dk</span>
+            </p>
+            <p class="telemetry-label">%10 → %80 şarj süresi</p>
+            <p class="telemetry-sub">800V Ultra Hızlı Şarj</p>
+          </div>
+        </div>
+
+        <div class="telemetry-highlights reveal">
+          <div class="highlight-pill">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>800V Silisyum Karbür İnvertör</span>
+          </div>
+          <div class="highlight-pill">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>Adaptif Çift Hazneli Hava Süspansiyonu</span>
+          </div>
+          <div class="highlight-pill">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>Milisaniyelik Tork Vektörleme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panoramic Interior Showcase -->
+    <section class="section section-interior" id="ic-mekan" aria-labelledby="interior-title">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow">İç Mekân</p>
+          <h2 class="section-title" id="interior-title">Dinginlik için tasarlanmış kokpit.</h2>
+          <p class="section-lead">
+            Sürdürülebilir doğal malzemeler, dokunsal alüminyum kontroller ve sürücünün odağını
+            koruyan kesintisiz bir cam arayüz.
+          </p>
+        </div>
+
+        <div class="interior-stage reveal">
+          <img
+            src="assets/interior.png"
+            alt="Aether GT-1 panoramik lüks iç mekânı, kavisli OLED kokpit ve minimalist konsol"
+            class="interior-image"
+            width="1344"
+            height="756"
+            loading="lazy"
+          >
+          <div class="interior-scrim" aria-hidden="true"></div>
+
+          <div class="interior-chips" role="list" aria-label="İç mekân öne çıkan özellikleri">
+            <div class="glass-chip chip-tl" role="listitem">
+              <span class="chip-title">OLED Kokpit</span>
+              <span class="chip-desc">34" kavisli mikro-OLED ekran</span>
+            </div>
+            <div class="glass-chip chip-tr" role="listitem">
+              <span class="chip-title">Akustik 24-Hoparlör</span>
+              <span class="chip-desc">1.800 W uzamsal ses mimarisi</span>
+            </div>
+            <div class="glass-chip chip-bl" role="listitem">
+              <span class="chip-title">Biyometrik İklimlendirme</span>
+              <span class="chip-desc">Kişisel ısı ve HEPA hava filtresi</span>
+            </div>
+            <div class="glass-chip chip-br" role="listitem">
+              <span class="chip-title">Seviye 3 Otopilot</span>
+              <span class="chip-desc">LiDAR destekli otoyol asistanı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Studio Configurator -->
+    <section class="section section-configurator" id="konfigurator" aria-labelledby="configurator-title">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow">Stüdyo Konfigüratörü</p>
+          <h2 class="section-title" id="configurator-title">Kendi GT-1'ini tasarla.</h2>
+          <p class="section-lead">
+            Donanım, renk, jant ve iç mekânı seçin. Fiyat ve performans değerleri anında güncellenir.
+          </p>
+        </div>
+
+        <div class="config-layout">
+          <!-- Studio Preview -->
+          <div class="config-preview-col">
+            <div class="config-stage">
+              <div class="config-image-stack" id="config-image-stack">
+                <img
+                  id="config-img-a"
+                  class="config-car-img is-active"
+                  src="assets/hero-obsidian.png"
+                  alt="Seçili Aether GT-1 dış renk önizlemesi"
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                >
+                <img
+                  id="config-img-b"
+                  class="config-car-img"
+                  src="assets/hero-obsidian.png"
+                  alt=""
+                  aria-hidden="true"
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                >
+              </div>
+              <div class="config-badge" id="config-badge" aria-live="polite">
+                <span id="config-badge-text">Long Range · Obsidyen Siyah</span>
+              </div>
+            </div>
+
+            <div class="config-metrics" aria-live="polite">
+              <div class="config-metric">
+                <span class="config-metric-label">Menzil</span>
+                <span class="config-metric-val tabular-nums" id="cfg-range">740 km</span>
+              </div>
+              <div class="config-metric">
+                <span class="config-metric-label">0–100 km/s</span>
+                <span class="config-metric-val tabular-nums" id="cfg-zero">3,4 sn</span>
+              </div>
+              <div class="config-metric">
+                <span class="config-metric-label">Güç</span>
+                <span class="config-metric-val tabular-nums" id="cfg-hp">640 bg</span>
+              </div>
+              <div class="config-metric">
+                <span class="config-metric-label">Teslimat</span>
+                <span class="config-metric-val tabular-nums" id="cfg-delivery">~12 hafta</span>
+              </div>
+            </div>
+
+            <p class="offline-note" id="config-offline-note" role="status" hidden>
+              Çevrimdışı önizleme modu: Fiyat ve değerler yerel olarak hesaplanıyor.
+            </p>
+          </div>
+
+          <!-- Controls -->
+          <div class="config-controls-col">
+            <fieldset class="config-group">
+              <legend class="config-group-title">
+                <span>1. Donanım</span>
+                <span class="config-group-hint" id="selected-trim-label">Long Range</span>
+              </legend>
+              <div class="option-list" id="trim-options" role="radiogroup" aria-label="Donanım seçimi"></div>
+            </fieldset>
+
+            <fieldset class="config-group">
+              <legend class="config-group-title">
+                <span>2. Dış Renk</span>
+                <span class="config-group-hint" id="selected-paint-label">Obsidyen Siyah</span>
+              </legend>
+              <div class="swatch-grid" id="paint-options" role="radiogroup" aria-label="Dış renk seçimi"></div>
+            </fieldset>
+
+            <fieldset class="config-group">
+              <legend class="config-group-title">
+                <span>3. Jantlar</span>
+                <span class="config-group-hint" id="selected-wheel-label">19" Aero Akış</span>
+              </legend>
+              <div class="option-grid-3" id="wheel-options" role="radiogroup" aria-label="Jant seçimi"></div>
+            </fieldset>
+
+            <fieldset class="config-group">
+              <legend class="config-group-title">
+                <span>4. İç Mekân</span>
+                <span class="config-group-hint" id="selected-interior-label">Obsidyen Deri</span>
+              </legend>
+              <div class="option-grid-3" id="interior-options" role="radiogroup" aria-label="İç mekân seçimi"></div>
+            </fieldset>
+
+            <div class="config-summary-bar">
+              <div class="config-price-block">
+                <span class="config-price-label">Tahmini Fiyat</span>
+                <span class="config-price-value tabular-nums" id="cfg-price" aria-live="polite">₺4.490.000</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="btn-config-test-drive">
+                Bu Konfigürasyonla Test Sürüşü
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Range & Charging Simulator -->
+    <section class="section section-simulator" id="menzil-simulatoru" aria-labelledby="simulator-title">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow">Akıllı Enerji</p>
+          <h2 class="section-title" id="simulator-title">Gerçek koşullarda menzil.</h2>
+          <p class="section-lead">
+            Sıcaklık ve seyir hızına göre tahmini menzilinizi ve 800V şarj eğrisini keşfedin.
+          </p>
+        </div>
+
+        <div class="sim-grid reveal">
+          <div class="sim-card">
+            <div class="sim-card-head">
+              <h3 class="sim-card-title">Sürüş Koşulları</h3>
+              <span class="sim-trim-pill" id="sim-trim-pill">Long Range</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="sim-temp" class="slider-label">Dış Sıcaklık</label>
+                <output for="sim-temp" id="sim-temp-out" class="slider-output tabular-nums">20°C</output>
+              </div>
+              <input type="range" id="sim-temp" min="-15" max="40" step="1" value="20" class="range-slider">
+              <div class="slider-scale" aria-hidden="true">
+                <span>-15°C</span>
+                <span>20°C</span>
+                <span>40°C</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="sim-speed" class="slider-label">Seyir Hızı</label>
+                <output for="sim-speed" id="sim-speed-out" class="slider-output tabular-nums">110 km/s</output>
+              </div>
+              <input type="range" id="sim-speed" min="80" max="150" step="5" value="110" class="range-slider">
+              <div class="slider-scale" aria-hidden="true">
+                <span>80 km/s</span>
+                <span>115 km/s</span>
+                <span>150 km/s</span>
+              </div>
+            </div>
+
+            <div class="sim-presets" role="group" aria-label="Hızlı koşul senaryoları">
+              <button type="button" class="preset-chip" data-temp="22" data-speed="85">Şehir İçi</button>
+              <button type="button" class="preset-chip is-active" data-temp="20" data-speed="110">Uzun Yol</button>
+              <button type="button" class="preset-chip" data-temp="-5" data-speed="120">Kış Otoyolu</button>
+            </div>
+
+            <div class="sim-result-box">
+              <div>
+                <p class="sim-result-label">Tahmini Gerçek Menzil</p>
+                <p class="sim-result-value tabular-nums"><span id="sim-range-val">682</span> <span class="sim-result-unit">km</span></p>
+              </div>
+              <div class="sim-result-meta">
+                <p class="sim-meta-item">
+                  <span>Verimlilik</span>
+                  <strong class="tabular-nums" id="sim-efficiency">%92</strong>
+                </p>
+                <p class="sim-meta-item">
+                  <span>Tüketim</span>
+                  <strong class="tabular-nums" id="sim-consumption">15,4 kWh/100 km</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-card sim-chart-card">
+            <div class="sim-card-head">
+              <div>
+                <h3 class="sim-card-title">800V Şarj Eğrisi</h3>
+                <p class="sim-card-sub">%10 → %80 yüksek hızlı DC şarj</p>
+              </div>
+              <div class="charge-badge">
+                <span class="tabular-nums" id="charge-time-val">12 dk</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <svg id="charge-chart" class="charge-chart" viewBox="0 0 460 230" role="img" aria-label="Yüzde 10'dan yüzde 80'e 800V şarj gücü eğrisi">
+                <defs>
+                  <linearGradient id="chargeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4da3ff" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#4da3ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal grid lines -->
+                <g class="chart-grid">
+                  <line x1="48" y1="24" x2="438" y2="24"/>
+                  <line x1="48" y1="70" x2="438" y2="70"/>
+                  <line x1="48" y1="116" x2="438" y2="116"/>
+                  <line x1="48" y1="162" x2="438" y2="162"/>
+                  <line x1="48" y1="192" x2="438" y2="192"/>
+                </g>
+                <!-- Y axis labels -->
+                <g class="chart-labels">
+                  <text x="40" y="28" text-anchor="end">350</text>
+                  <text x="40" y="74" text-anchor="end">270</text>
+                  <text x="40" y="120" text-anchor="end">190</text>
+                  <text x="40" y="166" text-anchor="end">110</text>
+                  <text x="40" y="196" text-anchor="end">kW</text>
+                </g>
+                <!-- X axis labels -->
+                <g class="chart-labels">
+                  <text x="48" y="216" text-anchor="middle">%10</text>
+                  <text x="159" y="216" text-anchor="middle">%30</text>
+                  <text x="271" y="216" text-anchor="middle">%50</text>
+                  <text x="382" y="216" text-anchor="middle">%70</text>
+                  <text x="438" y="216" text-anchor="end">%80</text>
+                </g>
+                <path id="charge-area" class="charge-area" d="" fill="url(#chargeAreaGrad)"/>
+                <path id="charge-line" class="charge-line" d="" fill="none"/>
+                <circle id="charge-peak-dot" class="charge-dot" cx="104" cy="30" r="5"/>
+                <text id="charge-peak-label" class="charge-peak-label" x="114" y="28">350 kW tepe</text>
+              </svg>
+            </div>
+
+            <div class="charge-stats-row">
+              <div class="charge-stat">
+                <span class="charge-stat-label">Tepe Güç</span>
+                <strong class="tabular-nums" id="charge-peak-val">350 kW</strong>
+              </div>
+              <div class="charge-stat">
+                <span class="charge-stat-label">10 dk'da Ek Menzil</span>
+                <strong class="tabular-nums" id="charge-gain-val">+420 km</strong>
+              </div>
+              <div class="charge-stat">
+                <span class="charge-stat-label">Batarya Ön Koşul</span>
+                <strong id="charge-precond-val">Hazır</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specifications Table -->
+    <section class="section section-specs" id="ozellikler" aria-labelledby="specs-title">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow">Teknik Özellikler</p>
+          <h2 class="section-title" id="specs-title">Her detayıyla karşılaştır.</h2>
+        </div>
+
+        <p class="table-scroll-hint" aria-hidden="true">Tüm modelleri görmek için yatay kaydırın →</p>
+
+        <div class="table-scroll-wrap reveal" tabindex="0" role="region" aria-label="Aether GT-1 teknik özellikler karşılaştırma tablosu">
+          <table class="specs-table">
+            <thead>
+              <tr>
+                <th scope="col" class="sticky-col">Özellik</th>
+                <th scope="col">
+                  <span class="spec-col-name">Standart</span>
+                  <span class="spec-col-price tabular-nums">₺3.850.000</span>
+                </th>
+                <th scope="col" class="is-featured-col">
+                  <span class="spec-col-badge">En Popüler</span>
+                  <span class="spec-col-name">Long Range</span>
+                  <span class="spec-col-price tabular-nums">₺4.490.000</span>
+                </th>
+                <th scope="col">
+                  <span class="spec-col-name">Performance</span>
+                  <span class="spec-col-price tabular-nums">₺5.290.000</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="spec-group-row"><th colspan="4" scope="colgroup">Performans</th></tr>
+              <tr>
+                <th scope="row" class="sticky-col">Maksimum Güç</th>
+                <td class="tabular-nums">480 bg</td>
+                <td class="tabular-nums is-featured-col">640 bg</td>
+                <td class="tabular-nums">980 bg</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">0–100 km/s Hızlanma</th>
+                <td class="tabular-nums">4,1 sn</td>
+                <td class="tabular-nums is-featured-col">3,4 sn</td>
+                <td class="tabular-nums">2,3 sn</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Azami Hız</th>
+                <td class="tabular-nums">250 km/s</td>
+                <td class="tabular-nums is-featured-col">265 km/s</td>
+                <td class="tabular-nums">305 km/s</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Çekiş Sistemi</th>
+                <td>Arkadan İtiş (RWD)</td>
+                <td class="is-featured-col">Dört Çeker (AWD)</td>
+                <td>Çift Motorlu Performans AWD</td>
+              </tr>
+
+              <tr class="spec-group-row"><th colspan="4" scope="colgroup">Batarya &amp; Şarj</th></tr>
+              <tr>
+                <th scope="row" class="sticky-col">WLTP Menzil</th>
+                <td class="tabular-nums">560 km</td>
+                <td class="tabular-nums is-featured-col">740 km</td>
+                <td class="tabular-nums">680 km</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Batarya Kapasitesi</th>
+                <td class="tabular-nums">82 kWh</td>
+                <td class="tabular-nums is-featured-col">108 kWh</td>
+                <td class="tabular-nums">108 kWh</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">800V Hızlı Şarj (%10–80)</th>
+                <td class="tabular-nums">16 dk</td>
+                <td class="tabular-nums is-featured-col">12 dk</td>
+                <td class="tabular-nums">12 dk</td>
+              </tr>
+
+              <tr class="spec-group-row"><th colspan="4" scope="colgroup">Şasi &amp; Konfor</th></tr>
+              <tr>
+                <th scope="row" class="sticky-col">Hava Direnci Katsayısı</th>
+                <td class="tabular-nums">0,19 Cd</td>
+                <td class="tabular-nums is-featured-col">0,19 Cd</td>
+                <td class="tabular-nums">0,19 Cd</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Süspansiyon</th>
+                <td>Adaptif Hava</td>
+                <td class="is-featured-col">Adaptif Hava Pro</td>
+                <td>Aktif Pist Ayarlı</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Bagaj Hacmi (Ön + Arka)</th>
+                <td class="tabular-nums">540 L</td>
+                <td class="tabular-nums is-featured-col">540 L</td>
+                <td class="tabular-nums">520 L</td>
+              </tr>
+              <tr>
+                <th scope="row" class="sticky-col">Garanti</th>
+                <td>5 Yıl / 150.000 km</td>
+                <td class="is-featured-col">5 Yıl / 150.000 km</td>
+                <td>5 Yıl / 150.000 km</td>
+              </tr>
+
+              <tr class="spec-action-row">
+                <th scope="row" class="sticky-col"></th>
+                <td><button type="button" class="btn btn-ghost btn-sm" data-select-trim="standart">Yapılandır</button></td>
+                <td class="is-featured-col"><button type="button" class="btn btn-primary btn-sm" data-select-trim="long-range">Yapılandır</button></td>
+                <td><button type="button" class="btn btn-ghost btn-sm" data-select-trim="performance">Yapılandır</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Strip -->
+    <section class="section section-newsletter" id="bulten" aria-labelledby="newsletter-title">
+      <div class="container newsletter-inner reveal">
+        <div class="newsletter-copy">
+          <p class="eyebrow">Aether Bülteni</p>
+          <h2 class="newsletter-title" id="newsletter-title">İlk öğrenenlerden olun.</h2>
+          <p class="newsletter-desc">Yeni teslimat pencereleri, yazılım güncellemeleri ve özel davetiyeler.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">E-posta adresiniz</label>
+          <div class="newsletter-input-group">
+            <input
+              type="email"
+              id="newsletter-email"
+              name="email"
+              class="input"
+              placeholder="ornek@eposta.com"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn btn-primary" id="newsletter-submit">Kaydol</button>
+          </div>
+          <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="#hero" aria-label="Aether Ana Sayfa">
+            <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L21 20.5H17.2L12 9.8L6.8 20.5H3L12 2.5Z" fill="currentColor"/>
+              <path d="M8.6 16.5H15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-wordmark">AETHER</span>
+          </a>
+          <p class="footer-tagline">Mühendislikle rafine edilen elektrikli hareketlilik.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Modeller</h3>
+          <ul class="footer-links">
+            <li><a href="#konfigurator" data-select-trim="standart">GT-1 Standart</a></li>
+            <li><a href="#konfigurator" data-select-trim="long-range">GT-1 Long Range</a></li>
+            <li><a href="#konfigurator" data-select-trim="performance">GT-1 Performance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Keşfet</h3>
+          <ul class="footer-links">
+            <li><a href="#tasarim">Tasarım &amp; Aerodinamik</a></li>
+            <li><a href="#performans">Performans</a></li>
+            <li><a href="#ic-mekan">İç Mekân</a></li>
+            <li><a href="#menzil-simulatoru">Menzil Simülatörü</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Sahiplik</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-open-modal="test-drive">Test Sürüşü Planla</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="lookup">Rezervasyon Sorgula</button></li>
+            <li><a href="#ozellikler">Teknik Özellikler</a></li>
+            <li><a href="#bulten">Aether Bülteni</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2027 Aether Motors. Tüm hakları saklıdır.</p>
+        <p class="footer-legal-note">Gösterilen menzil ve fiyat değerleri WLTP standartlarına ve Türkiye ön sipariş tahminlerine göredir.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Test Drive Reservation & Lookup Modal -->
+  <div
+    class="modal-backdrop"
+    id="test-drive-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Aether Deneyimi</p>
+          <h2 class="modal-title" id="modal-title">Test Sürüşü Planla</h2>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Pencereyi kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-summary-pill" id="modal-summary-pill" aria-live="polite" hidden>
+        <span class="summary-dot" aria-hidden="true"></span>
+        <span id="modal-summary-text"></span>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Rezervasyon işlemleri">
+        <button type="button" class="modal-tab is-active" role="tab" id="tab-book" aria-selected="true" aria-controls="panel-book">
+          Yeni Rezervasyon
+        </button>
+        <button type="button" class="modal-tab" role="tab" id="tab-lookup" aria-selected="false" aria-controls="panel-lookup">
+          Rezervasyon Sorgula
+        </button>
+      </div>
+
+      <!-- Panel: Book -->
+      <div id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+        <form id="test-drive-form" class="modal-form" novalidate>
+          <div class="error-banner" id="td-error-banner" role="alert" hidden></div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="td-name" class="field-label">Ad Soyad *</label>
+              <input type="text" id="td-name" name="fullName" class="input" placeholder="Deniz Yılmaz" autocomplete="name" maxlength="100" aria-describedby="err-td-name" required>
+              <span class="field-error" id="err-td-name" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="td-phone" class="field-label">Telefon *</label>
+              <input type="tel" id="td-phone" name="phone" class="input" placeholder="0532 123 45 67" autocomplete="tel" maxlength="24" aria-describedby="err-td-phone" required>
+              <span class="field-error" id="err-td-phone" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="td-email" class="field-label">E-posta *</label>
+            <input type="email" id="td-email" name="email" class="input" placeholder="deniz@ornek.com" autocomplete="email" maxlength="120" aria-describedby="err-td-email" required>
+            <span class="field-error" id="err-td-email" role="alert"></span>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="td-city" class="field-label">Şehir *</label>
+              <select id="td-city" name="city" class="input select" aria-describedby="err-td-city" required>
+                <option value="İstanbul">İstanbul</option>
+                <option value="Ankara">Ankara</option>
+                <option value="İzmir">İzmir</option>
+                <option value="Bursa">Bursa</option>
+                <option value="Antalya">Antalya</option>
+                <option value="Bodrum">Bodrum</option>
+              </select>
+              <span class="field-error" id="err-td-city" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="td-date" class="field-label">Tercih Tarihi *</label>
+              <input type="date" id="td-date" name="preferredDate" class="input" aria-describedby="err-td-date" required>
+              <span class="field-error" id="err-td-date" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="td-trim" class="field-label">Model *</label>
+              <select id="td-trim" name="trimId" class="input select" aria-describedby="err-td-trim" required>
+                <option value="standart">Standart</option>
+                <option value="long-range" selected>Long Range</option>
+                <option value="performance">Performance</option>
+              </select>
+              <span class="field-error" id="err-td-trim" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="td-notes" class="field-label">Notlar (İsteğe bağlı)</label>
+            <textarea id="td-notes" name="notes" class="input textarea" rows="2" maxlength="500" aria-describedby="err-td-notes" placeholder="Tercih ettiğiniz saat aralığı veya özel talepleriniz..."></textarea>
+            <span class="field-error" id="err-td-notes" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="td-submit">
+            Rezervasyonu Onayla
+          </button>
+        </form>
+
+        <!-- Success Card -->
+        <div class="success-card" id="td-success-card" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="success-title">Rezervasyonunuz onaylandı.</h3>
+          <p class="success-text">Aether danışmanımız en kısa sürede sizinle iletişime geçecektir.</p>
+
+          <div class="code-box">
+            <span class="code-label">Rezervasyon Kodu</span>
+            <div class="code-row">
+              <strong class="code-value tabular-nums" id="td-success-code">—</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="td-copy-code">Kopyala</button>
+            </div>
+          </div>
+
+          <dl class="success-details" id="td-success-details"></dl>
+
+          <button type="button" class="btn btn-primary btn-block" id="td-done-btn">Tamam</button>
+        </div>
+      </div>
+
+      <!-- Panel: Lookup -->
+      <div id="panel-lookup" role="tabpanel" aria-labelledby="tab-lookup" hidden>
+        <form id="lookup-form" class="modal-form" novalidate>
+          <p class="lookup-intro">Rezervasyon kodunuzu girerek test sürüşü durumunuzu anında kontrol edin.</p>
+          <div class="lookup-input-row">
+            <label for="lookup-code" class="sr-only">Rezervasyon Kodu</label>
+            <input type="text" id="lookup-code" class="input" placeholder="Örn: AET-1A2B3C4D" maxlength="32" required>
+            <button type="submit" class="btn btn-primary" id="lookup-submit">Sorgula</button>
+          </div>
+          <p class="form-feedback" id="lookup-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="lookup-result" id="lookup-result" hidden>
+          <dl class="success-details" id="lookup-details"></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
